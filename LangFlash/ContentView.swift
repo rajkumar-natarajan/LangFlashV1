@@ -1,21 +1,32 @@
-//
-//  ContentView.swift
-//  LangFlash
-//
-//  Created by Rajkumar Natarajan on 2025-09-29.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var appModel = AppModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Image(systemName: "house.fill")
+                    Text("Home")
+                }
+            
+            ProgressView()
+                .tabItem {
+                    Image(systemName: "chart.line.uptrend.xyaxis")
+                    Text("Progress")
+                }
+            
+            SettingsView()
+                .tabItem {
+                    Image(systemName: "gear")
+                    Text("Settings")
+                }
         }
-        .padding()
+        .environmentObject(appModel)
+        .onAppear {
+            appModel.loadData()
+        }
     }
 }
 
